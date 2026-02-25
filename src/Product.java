@@ -23,7 +23,6 @@ public class Product {
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Product product = (Product) o;
-        // Сравниваем только id и категорию через Objects.equals (защита от null)
         return id == product.id && Objects.equals(category, product.category);
     }
 }

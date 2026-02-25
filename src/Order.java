@@ -12,6 +12,7 @@ public class Order {
 
     @Override
     public String toString() {
+
         return "Заказ[клиент=" + customer + ", корзина=" + Arrays.toString(basket) + "]";
     }
 
@@ -23,12 +24,22 @@ public class Order {
 
         if (!Objects.equals(customer, order.customer)) return false;
 
+
+        if (this.basket == order.basket) return true;
+        if (this.basket == null || order.basket == null) return false;
         if (this.basket.length != order.basket.length) return false;
+
+        boolean arraysEqual = true;
         for (int i = 0; i < basket.length; i++) {
-            if (!Objects.equals(this.basket[i], order.basket[i])) {
-                return false;
+            Product p1 = this.basket[i];
+            Product p2 = order.basket[i];
+
+            if (p1 == null && p2 == null) continue;
+            if (p1 == null || !p1.equals(p2)) {
+                arraysEqual = false;
+                break;
             }
         }
-        return true;
+        return arraysEqual;
     }
 }
